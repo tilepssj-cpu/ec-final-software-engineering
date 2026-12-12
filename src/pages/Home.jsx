@@ -4,6 +4,7 @@ import Roadmap from '../components/Roadmap'
 import { terminalLines } from '../data/terminal'
 import { reasons } from '../data/reasons'
 import { curriculum } from '../data/curriculum'
+import { otherPrograms } from '../data/programs'
 
 function Home() {
   return (
@@ -48,6 +49,22 @@ function Home() {
           <h2 className="section__title">Что изучают на каждом курсе</h2>
           <p className="section__lead">Выберите курс, чтобы увидеть главные предметы. Полный список — в <Link to="/curriculum">учебном плане</Link>.</p>
           <Roadmap years={curriculum} limit={6} />
+        </div>
+      </section>
+
+      {/* Другие направления колледжа */}
+      <section className="section">
+        <div className="container">
+          <h2 className="section__title">Другие направления колледжа</h2>
+          <p className="section__lead">Первый курс общий для всех направлений, специализация начинается со второго.</p>
+          <div className="programs">
+            {otherPrograms.map((program) => (
+              <article key={program.id} className="program">
+                <h3>{program.name}</h3>
+                <p>{program.text}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

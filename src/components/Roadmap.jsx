@@ -40,7 +40,7 @@ function Roadmap({ years, limit }) {
           ))}
         </ul>
         {limit && current.subjects.length > limit && (
-          <p className="roadmap__more">и ещё {current.subjects.length - limit} предм.</p>
+          <p className="roadmap__more">Ещё {current.subjects.length - limit} — в полном учебном плане</p>
         )}
         <p className="roadmap__result">
           <span>Итог года</span>

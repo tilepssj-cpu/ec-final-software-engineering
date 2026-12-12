@@ -295,3 +295,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
   .plan__list { grid-template-columns: 1fr; }
   .plan__num { width: 48px; height: 48px; font-size: 22px; }
 }
+
+/* ===== Другие направления ===== */
+.programs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.program { padding: 28px; border-radius: var(--radius-l); border: 2px solid var(--ink); }
+.program h3 { font-size: 22px; margin-bottom: 10px; }
+.program p { color: var(--muted); }
+@media (max-width: 760px) { .programs { grid-template-columns: 1fr; } }
