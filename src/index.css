@@ -213,3 +213,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
   .roadmap__subjects { grid-template-columns: 1fr; }
   .roadmap__tab small { display: none; }
 }
+
+/* ===== Фильтр (чипы) ===== */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+.chip {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--lilac);
+  background: transparent; color: var(--ink); font: 500 15px var(--font-body); cursor: pointer;
+}
+.chip:hover { border-color: var(--ultra); }
+.chip--active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* ===== Технологии ===== */
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0; border-top: 3px solid var(--ink); }
+.tech-card { display: flex; gap: 20px; padding: 28px 24px 28px 0; border-bottom: 1px solid var(--lilac); }
+.tech-card__badge {
+  display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 16px;
+  background: var(--ultra); color: var(--sun); font: 700 18px var(--font-code);
+}
+.tech-card:nth-child(3n+2) .tech-card__badge { background: var(--sun); color: var(--ink); }
+.tech-card:nth-child(3n) .tech-card__badge { background: var(--ink); color: var(--lilac); }
+.tech-card h3 { margin-bottom: 2px; }
+.tech-card__meta { color: var(--ultra); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.tech-card p:last-child { color: var(--muted); }
