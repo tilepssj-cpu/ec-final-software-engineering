@@ -235,3 +235,43 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .tech-card h3 { margin-bottom: 2px; }
 .tech-card__meta { color: var(--ultra); font-size: 14px; font-weight: 600; margin-bottom: 8px; }
 .tech-card p:last-child { color: var(--muted); }
+
+/* ===== О направлении ===== */
+.about-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: var(--ultra); color: var(--paper); border-radius: var(--radius-l); margin-bottom: 72px; overflow: hidden; }
+.about-facts div { padding: 26px 24px; }
+.about-facts div + div { border-left: 1px solid rgba(247, 246, 255, .22); }
+.about-facts span { display: block; color: var(--lilac); font-size: 14px; margin-bottom: 6px; }
+.about-facts strong { font: 500 20px/1.25 var(--font-display); color: var(--sun); }
+.about__h2 { margin-bottom: 28px; }
+.skills { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; counter-reset: skill; }
+.skill { counter-increment: skill; padding-top: 18px; border-top: 3px solid var(--ink); }
+.skill h3 { margin-bottom: 8px; }
+.skill p { color: var(--muted); }
+.about__more { margin-top: 40px; }
+.about__more a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== FAQ-аккордеон ===== */
+.faq-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; align-items: start; }
+.accordion { display: grid; gap: 10px; }
+.accordion__item { background: var(--paper); border-radius: 16px; }
+.accordion__question {
+  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: 64px; padding: 16px 22px; border: none; background: none; text-align: left;
+  font: 600 17px var(--font-body); color: var(--ink); cursor: pointer;
+}
+.accordion__icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--lilac); font-size: 22px; transition: transform .2s; }
+.accordion__item--open .accordion__icon { transform: rotate(45deg); background: var(--sun); }
+.accordion__answer { padding: 0 22px 20px; color: var(--muted); max-width: 60ch; }
+
+@media (max-width: 960px) {
+  .about-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-facts div:nth-child(3) { border-left: none; }
+  .about-facts div:nth-child(n+3) { border-top: 1px solid rgba(247, 246, 255, .22); }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .faq-layout { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 520px) {
+  .about-facts { grid-template-columns: 1fr; }
+  .about-facts div + div { border-left: none; border-top: 1px solid rgba(247, 246, 255, .22); }
+  .skills { grid-template-columns: 1fr; }
+}
