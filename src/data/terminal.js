@@ -6,9 +6,9 @@ export const terminalLines = [
   { type: 'cmd', text: 'npm run year1' },
   { type: 'out', text: '✓ Математика, физика, английский, компьютерная грамотность' },
   { type: 'cmd', text: 'npm run year2' },
-  { type: 'out', text: '✓ Java, React, структуры данных, сети' },
+  { type: 'out', text: '✓ Java, React, сети, операционные системы' },
   { type: 'cmd', text: 'npm run year3' },
-  { type: 'out', text: '✓ Мобильные приложения, архитектура, практика' },
+  { type: 'out', text: '✓ Мобильные приложения, структуры данных, практика' },
   { type: 'cmd', text: 'echo $CAREER' },
   { type: 'out', text: 'Junior Developer 🚀' },
 ]
