@@ -64,7 +64,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
   background: var(--ultra); color: var(--sun); font: 700 14px var(--font-display);
 }
 .header__nav { display: flex; gap: 4px; margin-left: auto; }
-.header__link { padding: 8px 10px; color: var(--muted); font-size: 15px; font-weight: 500; border-radius: var(--radius-s); }
+.header__link { padding: 8px 8px; white-space: nowrap; color: var(--muted); font-size: 15px; font-weight: 500; border-radius: var(--radius-s); }
 .header__link:hover { color: var(--ink); background: var(--lilac); }
 .header__link.active { color: var(--ultra); box-shadow: inset 0 -3px 0 var(--ultra); border-radius: 0; }
 .header__cta { min-height: 42px; padding: 0 20px; }
@@ -95,6 +95,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .not-found h1 { font-size: clamp(96px, 20vw, 200px); color: var(--ultra); }
 .not-found p { margin: 8px 0 28px; color: var(--muted); }
 
+/* На ноутбуке прячем подпись логотипа, чтобы меню влезло в одну строку */
+@media (max-width: 1360px) {
+  .header__name { display: none; }
+}
+
 /* ===== Адаптив: планшет и телефон — меню-«бургер» ===== */
 @media (max-width: 1100px) {
   .header__burger { display: block; }
@@ -105,6 +110,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
     background: var(--paper); border-bottom: 1px solid var(--lilac);
   }
   .header__nav--open { display: flex; }
+  .header__name { display: inline; }
   .header__link { padding: 12px 4px; font-size: 17px; }
   .header__link.active { box-shadow: none; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
@@ -118,4 +124,92 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+}
+
+/* ===== Главная: первый экран ===== */
+.hero { background: var(--ultra); color: var(--paper); padding: 72px 0 88px; position: relative; overflow: hidden; }
+.hero::after { /* лёгкая сетка, как миллиметровка инженера */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(247,246,255,.07) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(247,246,255,.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.hero__inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.hero__kicker { color: var(--sun); font-weight: 600; margin-bottom: 16px; }
+.hero h1 { font-size: clamp(36px, 5.6vw, 68px); margin-bottom: 24px; }
+.hero__lead { font-size: 19px; color: var(--lilac); max-width: 34em; margin-bottom: 32px; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Терминал */
+.terminal { background: var(--ink); border-radius: var(--radius-l); box-shadow: 14px 14px 0 var(--sun); overflow: hidden; }
+.terminal__bar { display: flex; align-items: center; gap: 7px; padding: 14px 18px; background: #221f55; }
+.terminal__bar span { width: 12px; height: 12px; border-radius: 50%; background: var(--coral); }
+.terminal__bar span:nth-child(2) { background: var(--sun); }
+.terminal__bar span:nth-child(3) { background: var(--lilac); }
+.terminal__bar p { margin-left: 10px; color: #9c99c9; font: 13px var(--font-code); }
+.terminal__body { padding: 22px 22px 26px; min-height: 340px; font: 15px/1.75 var(--font-code); }
+.terminal__line { color: var(--paper); overflow-wrap: anywhere; }
+.terminal__line--out { color: #a9a6e8; margin-bottom: 6px; }
+.terminal__prompt { color: var(--sun); }
+.terminal__cursor { display: inline-block; width: 9px; height: 1.1em; margin-left: 2px; vertical-align: -3px; background: var(--sun); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Секции */
+.section { padding: 88px 0; }
+.section--lilac { background: var(--lilac); }
+.section__title { margin-bottom: 16px; max-width: 18em; }
+.section__lead { color: var(--muted); margin-bottom: 36px; }
+.section .section__title + .reasons { margin-top: 40px; }
+
+/* Почему стоит учиться здесь */
+.reasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 3px solid var(--ink); }
+.reason { padding: 28px 28px 8px 0; }
+.reason + .reason { padding-left: 28px; border-left: 1px solid var(--lilac); }
+.reason h3 { color: var(--ultra); margin-bottom: 12px; font-size: 22px; }
+.reason p { color: var(--muted); }
+
+/* Дорожная карта */
+.roadmap { display: grid; grid-template-columns: 320px 1fr; gap: 24px; }
+.roadmap__tabs { display: grid; gap: 12px; align-content: start; }
+.roadmap__tab {
+  display: flex; align-items: center; gap: 16px; padding: 16px 18px; text-align: left;
+  background: var(--paper); color: var(--ink); border: 2px solid transparent; border-radius: 16px;
+  font: inherit; cursor: pointer; transition: border-color .15s;
+}
+.roadmap__tab:hover { border-color: var(--ultra); }
+.roadmap__tab strong { display: block; font-size: 17px; }
+.roadmap__tab small { color: var(--muted); font-size: 15px; }
+.roadmap__num { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--lilac); font: 700 20px var(--font-display); }
+.roadmap__tab--active { background: var(--ultra); color: var(--paper); }
+.roadmap__tab--active small { color: var(--lilac); }
+.roadmap__tab--active .roadmap__num { background: var(--sun); color: var(--ink); }
+.roadmap__panel { background: var(--paper); border-radius: var(--radius-l); padding: 36px; }
+.roadmap__goal { font: 500 22px/1.35 var(--font-display); margin-bottom: 24px; }
+.roadmap__subjects { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin-bottom: 28px; }
+.roadmap__subjects li { padding-left: 22px; position: relative; }
+.roadmap__subjects li::before { content: ''; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 3px; background: var(--ultra); }
+.roadmap__result { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; padding-top: 20px; border-top: 1px dashed var(--muted); font-weight: 600; }
+.roadmap__result span { background: var(--sun); padding: 2px 10px; border-radius: 6px; font-size: 14px; }
+
+/* Призыв к действию */
+.cta { background: var(--sun); padding: 64px 0; }
+.cta__inner { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+
+@media (max-width: 960px) {
+  .hero__inner { grid-template-columns: 1fr; gap: 48px; }
+  .terminal { box-shadow: 8px 8px 0 var(--sun); }
+  .terminal__body { min-height: 300px; font-size: 14px; }
+  .reasons { grid-template-columns: 1fr; }
+  .reason, .reason + .reason { padding: 24px 0; border-left: none; }
+  .reason + .reason { border-top: 1px solid var(--muted); }
+  .roadmap { grid-template-columns: 1fr; }
+  .roadmap__tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .roadmap__tab { flex-direction: column; text-align: center; gap: 8px; padding: 14px 8px; }
+}
+@media (max-width: 520px) {
+  .hero { padding: 48px 0 64px; }
+  .section { padding: 64px 0; }
+  .roadmap__panel { padding: 24px 20px; }
+  .roadmap__subjects { grid-template-columns: 1fr; }
+  .roadmap__tab small { display: none; }
 }
