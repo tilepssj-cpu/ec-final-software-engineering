@@ -275,3 +275,5 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
   .about-facts div + div { border-left: none; border-top: 1px solid rgba(247, 246, 255, .22); }
   .skills { grid-template-columns: 1fr; }
 }
+
+.roadmap__more { color: var(--muted); margin: -16px 0 24px; font-size: 15px; }

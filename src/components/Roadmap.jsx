@@ -1,10 +1,16 @@
 import { useState } from 'react'
 
 // Интерактивная дорожная карта: кликаешь на курс — видишь, что изучают в этом году.
-function Roadmap({ years }) {
+// years — массив курсов из src/data/curriculum.js
+// limit — сколько предметов показать (на главной показываем только главные)
+function Roadmap({ years, limit }) {
   // useState: номер выбранного курса
   const [activeYear, setActiveYear] = useState(1)
   const current = years.find((item) => item.year === activeYear)
+
+  // Сначала профильные IT-предметы, потом остальные
+  const sorted = [...current.subjects].sort((a, b) => (b.group === 'IT') - (a.group === 'IT'))
+  const shown = limit ? sorted.slice(0, limit) : sorted
 
   return (
     <div className="roadmap">
@@ -29,10 +35,13 @@ function Roadmap({ years }) {
       <div className="roadmap__panel" role="tabpanel">
         <p className="roadmap__goal">{current.goal}</p>
         <ul className="roadmap__subjects">
-          {current.subjects.map((subject) => (
-            <li key={subject}>{subject}</li>
+          {shown.map((subject) => (
+            <li key={subject.en}>{subject.name}</li>
           ))}
         </ul>
+        {limit && current.subjects.length > limit && (
+          <p className="roadmap__more">и ещё {current.subjects.length - limit} предм.</p>
+        )}
         <p className="roadmap__result">
           <span>Итог года</span>
           {current.result}

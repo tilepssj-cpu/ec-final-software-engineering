@@ -3,7 +3,7 @@ import Terminal from '../components/Terminal'
 import Roadmap from '../components/Roadmap'
 import { terminalLines } from '../data/terminal'
 import { reasons } from '../data/reasons'
-import { roadmap } from '../data/roadmap'
+import { curriculum } from '../data/curriculum'
 
 function Home() {
   return (
@@ -46,8 +46,8 @@ function Home() {
       <section className="section section--lilac">
         <div className="container">
           <h2 className="section__title">Что изучают на каждом курсе</h2>
-          <p className="section__lead">Выберите курс, чтобы увидеть предметы и результат года.</p>
-          <Roadmap years={roadmap} />
+          <p className="section__lead">Выберите курс, чтобы увидеть главные предметы. Полный список — в <Link to="/curriculum">учебном плане</Link>.</p>
+          <Roadmap years={curriculum} limit={6} />
         </div>
       </section>
 
