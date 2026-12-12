@@ -6,7 +6,7 @@ function NewsDetail() {
   const { id } = useParams()
 
   return (
-    <section className="container">
+    <section className="container page">
       <PageTitle title={`Новость №${id}`} />
       <p className="placeholder">Здесь будет текст новости.</p>
       <Link to="/news">← Все новости</Link>
