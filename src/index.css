@@ -347,3 +347,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .partners li { padding: 14px 22px; border: 2px dashed var(--muted); border-radius: var(--radius-s); color: var(--muted); font-weight: 600; }
 @media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+/* ===== Проекты ===== */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 28px; }
+.project-card { display: flex; flex-direction: column; border-radius: var(--radius-l); overflow: hidden; background: #fff; border: 1px solid var(--lilac); }
+.project-card__cover {
+  height: 150px; display: flex; align-items: flex-end; padding: 16px 20px; background: var(--ultra);
+  background-image: linear-gradient(rgba(247,246,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(247,246,255,.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.project-card__cover span { background: var(--sun); color: var(--ink); padding: 4px 12px; border-radius: 6px; font-weight: 600; font-size: 14px; }
+.project-card__body { display: flex; flex-direction: column; flex: 1; padding: 22px 22px 26px; }
+.project-card__meta { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+.project-card__title { font-size: 20px; margin-bottom: 10px; }
+.project-card__text { color: var(--muted); margin-bottom: 16px; }
+.project-card__tech { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.project-card__link { margin-top: auto; font-weight: 600; }
