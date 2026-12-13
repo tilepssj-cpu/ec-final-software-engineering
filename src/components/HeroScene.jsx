@@ -6,7 +6,7 @@ function HeroScene() {
     <svg
       className="scene"
       viewBox="0 0 1200 420"
-      preserveAspectRatio="xMidYMax slice"
+      preserveAspectRatio="xMaxYMax slice"
       role="img"
       aria-label="Студент с учебником идёт к зданию Инженерного колледжа, над ним летит самолёт с баннером «Инженерный колледж»"
     >
@@ -24,8 +24,8 @@ function HeroScene() {
         <rect x="-300" y="-12" width="260" height="36" rx="4" className="scene__banner" />
         <text x="-170" y="12" textAnchor="middle" className="scene__banner-text">ИНЖЕНЕРНЫЙ КОЛЛЕДЖ</text>
         <path d="M0 0 h70 q16 0 16 8 q0 8 -16 8 h-70 z" className="scene__plane-body" />
-        <path d="M34 4 l-14 -26 h14 l18 26 z" className="scene__plane-wing" />
-        <path d="M2 2 l-8 -16 h10 l8 14 z" className="scene__plane-wing" />
+        <path d="M30 9 l-16 22 h14 l20 -22 z" className="scene__plane-wing" />
+        <path d="M4 2 l-8 -16 h10 l10 14 z" className="scene__plane-wing" />
         <circle cx="68" cy="6" r="3" className="scene__plane-window" />
       </g>
 
@@ -48,13 +48,17 @@ function HeroScene() {
 
       {/* Студент с учебником */}
       <g className="scene__student">
-        <g className="scene__leg scene__leg--back"><path d="M0 0 L-6 46" /></g>
-        <g className="scene__leg scene__leg--front"><path d="M0 0 L6 46" /></g>
-        <rect x="-16" y="-58" width="14" height="36" rx="5" className="scene__backpack" />
-        <path d="M0 -60 V0" className="scene__body" />
-        <path d="M0 -50 L14 -30" className="scene__arm" />
-        <rect x="10" y="-40" width="16" height="22" rx="2" transform="rotate(-12 18 -29)" className="scene__book" />
-        <circle cx="0" cy="-74" r="13" className="scene__head" />
+        <g className="scene__walker">
+          <path d="M-5 -4 L-5 44" className="scene__leg scene__leg--back" />
+          <path d="M5 -4 L5 44" className="scene__leg scene__leg--front" />
+          <rect x="-24" y="-58" width="14" height="32" rx="5" className="scene__backpack" />
+          <rect x="-12" y="-62" width="24" height="60" rx="9" className="scene__jacket" />
+          <path d="M6 -52 Q18 -40 22 -30" className="scene__arm" />
+          <rect x="16" y="-46" width="18" height="24" rx="2" className="scene__book" />
+          <line x1="19" y1="-46" x2="19" y2="-22" className="scene__book-spine" />
+          <circle cx="0" cy="-76" r="13" className="scene__head" />
+          <path d="M-13 -78 Q-12 -92 0 -91 Q12 -92 13 -80 Z" className="scene__hair" />
+        </g>
       </g>
     </svg>
   )

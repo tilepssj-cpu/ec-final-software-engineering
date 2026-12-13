@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Terminal from '../components/Terminal'
+import HeroScene from '../components/HeroScene'
 import Roadmap from '../components/Roadmap'
 import { terminalLines } from '../data/terminal'
 import { reasons } from '../data/reasons'
@@ -14,17 +15,29 @@ function Home() {
       {/* Первый экран */}
       <section className="hero">
         <div className="container hero__inner">
-          <div className="hero__text">
-            <p className="hero__kicker">Направление Инженерного колледжа</p>
-            <h1>Программная инженерия</h1>
-            <p className="hero__lead">
-              Научим создавать сайты, приложения и сервисы, которыми пользуются люди.
-              От первой строчки кода до работы в IT-компании.
+          <p className="hero__kicker">Направление «Программная инженерия»</p>
+          <h1>Построй своё будущее сам</h1>
+          <p className="hero__lead">
+            Инженеры не ждут готового — они проектируют и строят. Здесь вы научитесь создавать сайты,
+            приложения и сервисы, которыми пользуются люди.
+          </p>
+          <div className="hero__actions">
+            <Link to="/contacts" className="btn btn--sun">Поступить</Link>
+            <Link to="/quiz" className="btn btn--ghost">Пройти тест</Link>
+          </div>
+        </div>
+        <HeroScene />
+      </section>
+
+      {/* Как проходит учёба: терминал */}
+      <section className="section section--ink">
+        <div className="container split">
+          <div>
+            <h2 className="section__title">Три курса — три шага к профессии</h2>
+            <p className="section__lead">
+              Первый год закладывает базу, второй учит программировать, третий готовит к работе в IT-компании.
             </p>
-            <div className="hero__actions">
-              <Link to="/contacts" className="btn btn--sun">Поступить</Link>
-              <Link to="/quiz" className="btn btn--ghost">Пройти тест</Link>
-            </div>
+            <Link to="/curriculum" className="btn btn--sun">Учебный план</Link>
           </div>
           <Terminal lines={terminalLines} />
         </div>
