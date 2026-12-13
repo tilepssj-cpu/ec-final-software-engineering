@@ -318,3 +318,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .article__title { font-size: clamp(28px, 4vw, 44px); margin-bottom: 20px; }
 .article__lead { font-size: 20px; color: var(--ultra); margin-bottom: 24px; }
 .article__text { margin-bottom: 16px; }
+
+/* ===== Преподаватели ===== */
+.teachers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 40px 28px; }
+.teacher-card__photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-l); margin-bottom: 16px; }
+.teacher-card__photo--empty { display: grid; place-items: center; background: var(--lilac); color: var(--ultra); font: 700 56px var(--font-display); }
+.teacher-card:nth-child(3n+2) .teacher-card__photo--empty { background: var(--ultra); color: var(--sun); }
+.teacher-card:nth-child(3n) .teacher-card__photo--empty { background: var(--sun); color: var(--ink); }
+.teacher-card h3 { margin-bottom: 4px; }
+.teacher-card__subject { color: var(--ultra); font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.teacher-card__about { color: var(--muted); }
