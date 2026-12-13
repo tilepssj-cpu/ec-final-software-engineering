@@ -328,3 +328,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .teacher-card h3 { margin-bottom: 4px; }
 .teacher-card__subject { color: var(--ultra); font-weight: 600; font-size: 15px; margin-bottom: 8px; }
 .teacher-card__about { color: var(--muted); }
+
+/* ===== Карьера ===== */
+.careers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 40px; border-top: 3px solid var(--ink); }
+.career { padding: 28px 0; border-bottom: 1px solid var(--lilac); }
+.career__title { font-size: 22px; color: var(--ultra); margin-bottom: 8px; }
+.career p { color: var(--muted); margin-bottom: 14px; }
+.career__subjects { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
