@@ -414,3 +414,24 @@ textarea.form__input { resize: vertical; }
 .skip-link { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; border-radius: var(--radius-s); background: var(--sun); color: var(--ink); font-weight: 600; }
 .skip-link:focus { top: 12px; }
 .main:focus { outline: none; }
+
+/* ===== Сцена на первом экране ===== */
+.scene { display: block; width: 100%; height: clamp(240px, 34vw, 420px); }
+.scene__clouds ellipse { fill: rgba(247, 246, 255, .12); }
+.scene__ground { stroke: var(--paper); stroke-width: 3; }
+.scene__road { stroke: var(--sun); stroke-width: 3; stroke-dasharray: 14 12; }
+.scene__building path, .scene__building circle { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linejoin: round; }
+.scene__building .scene__flag { fill: var(--coral); stroke: var(--coral); }
+.scene__sign { fill: var(--sun); font: 700 13px var(--font-display); letter-spacing: .04em; }
+.scene__plane { transform: translate(560px, 70px); }
+.scene__plane-body { fill: var(--paper); }
+.scene__plane-wing { fill: var(--lilac); }
+.scene__plane-window { fill: var(--ultra); }
+.scene__rope { stroke: var(--paper); stroke-width: 1.5; }
+.scene__banner { fill: var(--sun); }
+.scene__banner-text { fill: var(--ink); font: 700 15px var(--font-display); }
+.scene__student { transform: translate(560px, 334px); }
+.scene__student path { fill: none; stroke: var(--sun); stroke-width: 9; stroke-linecap: round; }
+.scene__head { fill: var(--sun); }
+.scene__backpack { fill: var(--coral); }
+.scene__book { fill: var(--paper); }
