@@ -1,9 +1,14 @@
 import { useState, useEffect } from 'react'
 
+// Пользователь попросил систему уменьшить анимацию?
+const reduceMotion =
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 // Мини-терминал с анимацией печати.
 // Получает массив строк через props и показывает их по одной.
 function Terminal({ lines }) {
-  const [lineIndex, setLineIndex] = useState(0) // какая строка сейчас печатается
+  // Если анимация отключена — сразу показываем все строки
+  const [lineIndex, setLineIndex] = useState(reduceMotion ? lines.length : 0) // какая строка сейчас печатается
   const [charIndex, setCharIndex] = useState(0) // сколько букв уже напечатано
 
   useEffect(() => {
