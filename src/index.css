@@ -381,3 +381,14 @@ textarea.form__input { resize: vertical; }
 .form-success { background: var(--lilac); border-radius: var(--radius-l); padding: 32px; }
 .form-success h3 { font-size: 24px; margin-bottom: 8px; }
 .form-success p { margin-bottom: 20px; }
+
+/* ===== Контакты ===== */
+.contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.contacts__list { display: grid; gap: 18px; margin-bottom: 28px; }
+.contacts__list dt { color: var(--muted); font-size: 14px; }
+.contacts__list dd { font: 500 19px var(--font-display); }
+.contacts__map { width: 100%; height: 320px; border: 0; border-radius: var(--radius-l); background: var(--lilac); }
+.contacts__form { background: #fff; border: 1px solid var(--lilac); border-radius: var(--radius-l); padding: 32px; }
+.contacts__form h2 { font-size: 26px; margin-bottom: 20px; }
+@media (max-width: 900px) { .contacts { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .contacts__form { padding: 22px 18px; } }
