@@ -3,12 +3,19 @@ import { Link } from 'react-router-dom'
 // Заголовок страницы: тёмная «чертёжная» полоса на всю ширину,
 // хлебные крошки и самолётик из главной сцены, который пролетает по пунктиру.
 // Текст приходит через props — один компонент для всех страниц.
-function PageTitle({ title, subtitle, children }) {
+// parent — промежуточная крошка, например «Новости» для страницы новости
+function PageTitle({ title, subtitle, parent, children }) {
   return (
     <header className="page-title">
       <nav className="page-title__crumbs" aria-label="Вы здесь">
         <Link to="/">Главная</Link>
         <span aria-hidden="true">/</span>
+        {parent && (
+          <>
+            <Link to={parent.to}>{parent.label}</Link>
+            <span aria-hidden="true">/</span>
+          </>
+        )}
         <span aria-current="page">{title}</span>
       </nav>
       <h1>{title}</h1>

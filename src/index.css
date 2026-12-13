@@ -129,9 +129,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .placeholder { color: var(--muted); margin-bottom: 16px; }
 
 /* ===== 404 ===== */
-.not-found { text-align: center; padding: 80px 20px 120px; }
-.not-found h1 { font-size: clamp(96px, 20vw, 200px); color: var(--ultra); }
-.not-found p { margin: 8px 0 28px; color: var(--muted); }
+.not-found {
+  position: relative; overflow: hidden; isolation: isolate; text-align: center; color: var(--paper);
+  padding: clamp(80px, 14vh, 140px) 0 clamp(100px, 18vh, 180px);
+  background:
+    linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px) 0 0 / 32px 32px,
+    radial-gradient(80% 120% at 50% 100%, #9d86f0, #4a43d6 40%, var(--ultra-deep) 70%, var(--ink));
+}
+.not-found h1 { font-size: clamp(110px, 22vw, 240px); line-height: 1; color: var(--sun); }
+.not-found p { max-width: 520px; margin: 16px auto 32px; color: #d6d3ff; font-size: 19px; }
+.not-found__loop { position: absolute; z-index: -1; inset: auto 0 0; width: 100%; height: 38%; opacity: .6; }
 
 /* На ноутбуке прячем подпись логотипа, чтобы меню влезло в одну строку */
 @media (max-width: 1360px) {
@@ -375,7 +383,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 
 /* Страница одной новости */
 .article { max-width: 760px; }
-.article__back { display: inline-block; margin-bottom: 28px; font-weight: 600; }
+.article__back { margin-top: 24px; }
+.article__meta { margin-top: 22px; color: #d6d3ff; }
+.article__meta .tag { background: var(--sun); }
 .article__title { font-size: clamp(28px, 4vw, 44px); margin-bottom: 20px; }
 .article__lead { font-size: 20px; color: var(--ultra); margin-bottom: 24px; }
 .article__text { margin-bottom: 16px; }
