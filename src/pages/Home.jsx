@@ -23,7 +23,7 @@ function Home() {
             </p>
             <div className="hero__actions">
               <Link to="/contacts" className="btn btn--sun">Поступить</Link>
-              <Link to="/curriculum" className="btn btn--ghost">Учебный план</Link>
+              <Link to="/quiz" className="btn btn--ghost">Пройти тест</Link>
             </div>
           </div>
           <Terminal lines={terminalLines} />

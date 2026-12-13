@@ -12,6 +12,7 @@ import Projects from './pages/Projects'
 import News from './pages/News'
 import NewsDetail from './pages/NewsDetail'
 import Contacts from './pages/Contacts'
+import QuizPage from './pages/QuizPage'
 import NotFound from './pages/NotFound'
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
           <Route path="/news" element={<News />} />
           <Route path="/news/:id" element={<NewsDetail />} />
           <Route path="/contacts" element={<Contacts />} />
+          <Route path="/quiz" element={<QuizPage />} />
           {/* Всё остальное — страница 404 */}
           <Route path="*" element={<NotFound />} />
         </Routes>
