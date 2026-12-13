@@ -1,6 +1,21 @@
+import { lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import Terminal from '../components/Terminal'
 import HeroScene from '../components/HeroScene'
+
+// 3D-сцена тяжёлая (three.js), поэтому грузим её отдельным файлом, только на главной
+const Hero3D = lazy(() => import('../components/hero3d/Hero3D'))
+
+// Есть ли в браузере WebGL? Если нет — покажем плоскую SVG-сцену
+function hasWebGL() {
+  try {
+    const canvas = document.createElement('canvas')
+    return Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+const webgl = hasWebGL()
 import Roadmap from '../components/Roadmap'
 import { terminalLines } from '../data/terminal'
 import { reasons } from '../data/reasons'
@@ -12,9 +27,19 @@ function Home() {
   usePageTitle()
   return (
     <>
-      {/* Первый экран */}
-      <section className="hero">
-        <div className="container hero__inner">
+      {/* Первый экран: 3D-сцена и текст поверх неё */}
+      <section className="hero3d">
+        <div className="hero3d__stage">
+          {webgl ? (
+            <Suspense fallback={null}>
+              <Hero3D />
+            </Suspense>
+          ) : (
+            <HeroScene />
+          )}
+        </div>
+        <div className="hero3d__shade" aria-hidden="true" />
+        <div className="container hero3d__content">
           <p className="hero__kicker">Направление «Программная инженерия»</p>
           <h1>Построй своё будущее сам</h1>
           <p className="hero__lead">
@@ -26,7 +51,6 @@ function Home() {
             <Link to="/quiz" className="btn btn--ghost">Пройти тест</Link>
           </div>
         </div>
-        <HeroScene />
       </section>
 
       {/* Как проходит учёба: терминал */}

@@ -484,3 +484,30 @@ textarea.form__input { resize: vertical; }
 @keyframes flag-in { from { opacity: 0; transform: scaleX(0); } }
 .scene__sign { animation: fade-in .8s 2s ease-out both; }
 @keyframes fade-in { from { opacity: 0; } }
+
+/* ===== Первый экран в 3D ===== */
+.hero3d {
+  position: relative; overflow: hidden; color: var(--paper);
+  height: clamp(600px, calc(100svh - 72px), 920px);
+  /* Небо: от глубокого ультрамарина к закатному горизонту */
+  background: linear-gradient(180deg, #1d1fa3 0%, #4a43d6 38%, #9d86f0 62%, #ffc9a8 82%, #ffd9b0 100%);
+}
+.hero3d__stage, .hero3d__stage > div, .hero3d__canvas { position: absolute !important; inset: 0; }
+.hero3d__stage .scene { position: absolute; bottom: 0; height: 70%; }
+/* Затемнение слева, чтобы текст читался поверх сцены */
+.hero3d__shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(21, 19, 59, .86) 0%, rgba(21, 19, 59, .62) 32%, rgba(21, 19, 59, .18) 52%, rgba(21, 19, 59, 0) 64%);
+}
+.hero3d__content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.hero3d__content > * { max-width: 600px; pointer-events: auto; }
+.hero3d__content h1 { max-width: 960px; }
+.hero3d h1 { font-size: clamp(40px, 5.6vw, 84px); margin-bottom: 22px; text-shadow: 0 4px 30px rgba(21, 19, 59, .35); }
+.hero3d .hero__lead { color: #e9e7ff; }
+.hero3d .hero__kicker { color: var(--sun); }
+
+@media (max-width: 760px) {
+  .hero3d { height: auto; min-height: 720px; }
+  .hero3d__content { justify-content: flex-start; padding-top: 40px; height: auto; }
+  .hero3d__shade { background: linear-gradient(180deg, rgba(21, 19, 59, .82) 0%, rgba(21, 19, 59, .55) 45%, rgba(21, 19, 59, 0) 70%); }
+}
