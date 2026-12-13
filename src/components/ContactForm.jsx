@@ -1,15 +1,36 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { validateContact } from '../utils/validateContact'
 
 const emptyForm = { name: '', email: '', phone: '', topic: 'Поступление', message: '' }
 const topics = ['Поступление', 'Учёба', 'Практика', 'Другое']
+const DRAFT_KEY = 'contact-form-draft'
+
+// Читаем черновик из localStorage. try/catch — на случай, если хранилище недоступно
+function loadDraft() {
+  try {
+    const saved = localStorage.getItem(DRAFT_KEY)
+    return saved ? { ...emptyForm, ...JSON.parse(saved) } : emptyForm
+  } catch {
+    return emptyForm
+  }
+}
 
 // Форма вопроса с проверкой полей
 function ContactForm() {
   // useState: значения полей, ошибки и отправлена ли форма
-  const [values, setValues] = useState(emptyForm)
+  // Начальное значение берём из черновика, чтобы текст не терялся при переходе по страницам
+  const [values, setValues] = useState(loadDraft)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
+
+  // useEffect: сохраняем черновик каждый раз, когда меняются поля
+  useEffect(() => {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(values))
+    } catch {
+      // хранилище недоступно — просто не сохраняем
+    }
+  }, [values])
 
   // Одна функция для всех полей: имя поля берём из атрибута name
   const handleChange = (event) => {
