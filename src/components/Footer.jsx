@@ -34,6 +34,7 @@ function Footer() {
               {secondColumn.map((link) => (
                 <li key={link.path}><Link to={link.path}>{link.label}</Link></li>
               ))}
+              <li><Link to="/quiz">Тест: подходит ли тебе IT?</Link></li>
             </ul>
           </div>
         </div>
