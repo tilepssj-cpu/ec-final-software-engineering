@@ -1,107 +1,127 @@
-import { useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
-import { studentZ, walkAmount } from './timeline'
+import { useEffect, useMemo, useRef } from 'react'
+import { useFrame, useLoader } from '@react-three/fiber'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import * as THREE from 'three'
+import { studentZ, WALK_DURATION } from './timeline'
+import { retargetClip } from './retarget'
 
-const SKIN = '#f1c7a1'
-const HAIR = '#15133b'
-const JACKET = '#f7f6ff'
-const PANTS = '#2b2fd9'
-const BACKPACK = '#ff6b5b'
-const BOOK = '#ffc53d'
+const BASE = import.meta.env.BASE_URL
+// Модель человека со скелетом и отдельный файл с движениями (ходьба и стойка).
+// Источник — примеры three.js (персонажи и анимации Mixamo), см. README
+const MODEL_URL = `${BASE}models/student.glb`
+const ANIMS_URL = `${BASE}models/anims.glb`
+const X = 0.9 // студент идёт чуть правее середины дорожки
 
-// Конечность: «капсула», подвешенная за верхний край, чтобы вращаться как в суставе
-function Limb({ limbRef, position, length, radius, color }) {
-  return (
-    <group ref={limbRef} position={position}>
-      <mesh position={[0, -length / 2, 0]} castShadow>
-        <capsuleGeometry args={[radius, length - radius * 2, 6, 12]} />
-        <meshStandardMaterial color={color} roughness={0.7} />
-      </mesh>
-    </group>
-  )
+// Учебник в руке: обложка, страницы и корешок
+function makeBook() {
+  const book = new THREE.Group()
+  const cover = new THREE.MeshStandardMaterial({ color: '#2b2fd9', roughness: 0.55 })
+  const pages = new THREE.MeshStandardMaterial({ color: '#f4efe2', roughness: 0.9 })
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.235, 0.03), [pages, cover, pages, pages, cover, cover])
+  body.castShadow = true
+  const spine = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.235, 0.032), cover)
+  spine.position.x = -0.087
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.03, 0.031), new THREE.MeshStandardMaterial({ color: '#ffc53d' }))
+  stripe.position.y = 0.06
+  book.add(body, spine, stripe)
+  return book
 }
 
-// Студент с рюкзаком и учебником. time — функция, которая возвращает время «фильма»
+// Рюкзак за спиной: скруглённый корпус и клапан
+function makeBackpack() {
+  const pack = new THREE.Group()
+  const fabric = new THREE.MeshStandardMaterial({ color: '#23264a', roughness: 0.85 })
+  const shape = new THREE.Shape()
+  const w = 0.27, h = 0.36, r = 0.07
+  shape.moveTo(-w / 2 + r, -h / 2)
+  shape.lineTo(w / 2 - r, -h / 2)
+  shape.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r)
+  shape.lineTo(w / 2, h / 2 - r)
+  shape.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2)
+  shape.lineTo(-w / 2 + r, h / 2)
+  shape.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r)
+  shape.lineTo(-w / 2, -h / 2 + r)
+  shape.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2)
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.14, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.03, bevelSegments: 4 })
+  const body = new THREE.Mesh(geo, fabric)
+  body.castShadow = true
+  const pocket = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.12, 0.04), new THREE.MeshStandardMaterial({ color: '#2b2fd9', roughness: 0.8 }))
+  pocket.position.set(0, -0.08, -0.04)
+  body.position.z = -0.17 // за спиной
+  pocket.position.z = -0.2
+  pack.add(body, pocket)
+  return pack
+}
+
 function Student({ time }) {
   const root = useRef()
-  const body = useRef()
-  const legL = useRef()
-  const legR = useRef()
-  const armL = useRef()
+  const gltf = useLoader(GLTFLoader, MODEL_URL)
+  const anims = useLoader(GLTFLoader, ANIMS_URL)
 
-  useFrame(() => {
+  // Масштабируем модель к нужному росту и находим кости для учебника и рюкзака
+  const { scene, mixer, walk, idle } = useMemo(() => {
+    const model = gltf.scene
+    model.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true
+        o.receiveShadow = true
+        o.frustumCulled = false
+      }
+    })
+    model.updateMatrixWorld(true)
+
+    const hand = model.getObjectByName('mixamorigLeftHand')
+    const spine = model.getObjectByName('mixamorigSpine2')
+    // Предметы крепим к костям; кости внутри уменьшенной модели — компенсируем масштаб
+    const attach = (bone, object, position, rotation) => {
+      if (!bone) return
+      const s = new THREE.Vector3()
+      bone.getWorldScale(s)
+      object.scale.setScalar(1 / s.x)
+      object.position.copy(position).multiplyScalar(1 / s.x)
+      object.rotation.set(...rotation)
+      bone.add(object)
+    }
+    attach(hand, makeBook(), new THREE.Vector3(0.03, 0.1, 0.02), [0, Math.PI / 2, 0.15])
+    attach(spine, makeBackpack(), new THREE.Vector3(0, -0.06, 0), [0, 0, 0])
+
+    const m = new THREE.AnimationMixer(model)
+    // Движения записаны для другого скелета — переносим их с поправкой на позы костей
+    const tpose = gltf.animations.find((a) => a.name === 'TPose')
+    const find = (name) =>
+      retargetClip({
+        source: anims.scene,
+        sourceClip: anims.animations.find((a) => a.name === name),
+        target: model,
+        targetRestClip: tpose,
+      })
+    const walkAction = m.clipAction(find('walk'))
+    const idleAction = m.clipAction(find('idle'))
+    return { scene: model, mixer: m, walk: walkAction, idle: idleAction }
+  }, [gltf, anims])
+
+  const stopped = useRef(false)
+  useEffect(() => {
+    walk.play()
+    return () => mixer.stopAllAction()
+  }, [mixer, walk])
+
+  useFrame((_, delta) => {
     const t = time()
-    const walk = walkAmount(t)
-    const phase = t * 7 // скорость шага
-    root.current.position.z = studentZ(t)
-    // Ноги и левая рука двигаются в противофазе; правая держит учебник
-    legL.current.rotation.x = Math.sin(phase) * 0.6 * walk
-    legR.current.rotation.x = -Math.sin(phase) * 0.6 * walk
-    armL.current.rotation.x = -Math.sin(phase) * 0.5 * walk
-    // Корпус чуть подпрыгивает на каждом шаге
-    body.current.position.y = Math.abs(Math.cos(phase)) * 0.06 * walk
+    // В конце пути плавно переходим от ходьбы к спокойной стойке
+    if (t >= WALK_DURATION && !stopped.current) {
+      stopped.current = true
+      idle.reset().play()
+      walk.crossFadeTo(idle, 0.6, false)
+    }
+    mixer.update(Math.min(delta, 0.05))
+    root.current.position.set(X, 0, studentZ(t))
   })
 
+  // Модель смотрит вдоль +Z, а идти нужно к колледжу (в сторону −Z)
   return (
-    // Студент идёт к зданию, то есть по оси -Z: разворачиваем его спиной к камере
-    <group ref={root} position={[0.9, 0, 16]} rotation={[0, Math.PI, 0]}>
-      <group ref={body}>
-        {/* Ноги */}
-        <Limb limbRef={legL} position={[-0.17, 0.95, 0]} length={0.95} radius={0.13} color={PANTS} />
-        <Limb limbRef={legR} position={[0.17, 0.95, 0]} length={0.95} radius={0.13} color={PANTS} />
-        {/* Кроссовки двигаются вместе с ногами — они внутри Limb не нужны, хватит капсул */}
-
-        {/* Туловище в куртке */}
-        <mesh position={[0, 1.35, 0]} castShadow>
-          <capsuleGeometry args={[0.3, 0.55, 6, 16]} />
-          <meshStandardMaterial color={JACKET} roughness={0.8} />
-        </mesh>
-
-        {/* Рюкзак на спине (спина смотрит на +Z после разворота группы) */}
-        <mesh position={[0, 1.4, -0.32]} castShadow>
-          <capsuleGeometry args={[0.2, 0.3, 6, 12]} />
-          <meshStandardMaterial color={BACKPACK} roughness={0.6} />
-        </mesh>
-        {/* Лямки рюкзака */}
-        {[-0.16, 0.16].map((x) => (
-          <mesh key={x} position={[x, 1.5, -0.05]} rotation={[0.15, 0, 0]}>
-            <boxGeometry args={[0.06, 0.6, 0.56]} />
-            <meshStandardMaterial color="#c7362a" />
-          </mesh>
-        ))}
-
-        {/* Левая рука машет при ходьбе */}
-        <Limb limbRef={armL} position={[-0.38, 1.68, 0]} length={0.72} radius={0.09} color={JACKET} />
-
-        {/* Правая рука согнута и держит учебник у груди */}
-        <group position={[0.38, 1.68, 0]} rotation={[-1.1, 0, -0.25]}>
-          <mesh position={[0, -0.3, 0]} castShadow>
-            <capsuleGeometry args={[0.09, 0.45, 6, 12]} />
-            <meshStandardMaterial color={JACKET} roughness={0.8} />
-          </mesh>
-        </group>
-        <group position={[0.12, 1.38, 0.38]} rotation={[0.2, 0, 0.1]}>
-          <mesh castShadow>
-            <boxGeometry args={[0.5, 0.64, 0.1]} />
-            <meshStandardMaterial color={BOOK} roughness={0.5} />
-          </mesh>
-          {/* Корешок учебника */}
-          <mesh position={[-0.25, 0, 0]}>
-            <boxGeometry args={[0.04, 0.64, 0.11]} />
-            <meshStandardMaterial color="#15133b" />
-          </mesh>
-        </group>
-
-        {/* Голова и волосы */}
-        <mesh position={[0, 2.08, 0]} castShadow>
-          <sphereGeometry args={[0.24, 24, 24]} />
-          <meshStandardMaterial color={SKIN} roughness={0.7} />
-        </mesh>
-        <mesh position={[0, 2.16, -0.03]} castShadow>
-          <sphereGeometry args={[0.255, 24, 24, 0, Math.PI * 2, 0, Math.PI / 2]} />
-          <meshStandardMaterial color={HAIR} roughness={0.9} />
-        </mesh>
-      </group>
+    <group ref={root} rotation={[0, Math.PI, 0]}>
+      <primitive object={scene} />
     </group>
   )
 }
