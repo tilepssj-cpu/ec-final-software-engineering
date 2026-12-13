@@ -42,7 +42,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 .main { flex: 1; }
-.page { padding: 56px 0 80px; }
+.page { padding-top: 56px; padding-bottom: 80px; }
 
 /* Кнопки */
 .btn {
@@ -85,9 +85,41 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .footer__bottom { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(247, 246, 255, .25); color: var(--lilac); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
 /* ===== Заголовок страницы ===== */
-.page-title { margin-bottom: 40px; max-width: 760px; }
-.page-title h1 { margin-bottom: 14px; }
-.page-title p { color: var(--muted); font-size: 19px; }
+/* Заголовок страницы: тёмная чертёжная полоса на всю ширину экрана */
+.page-title {
+  position: relative; isolation: isolate;
+  margin: -56px 0 48px; padding: 44px 0 56px;
+  color: var(--paper);
+}
+.page-title::before {
+  content: ''; position: absolute; z-index: -2; inset: 0 calc(50% - 50vw);
+  background:
+    linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px) 0 0 / 32px 32px,
+    radial-gradient(90% 160% at 100% 100%, #9d86f0 0%, #4a43d6 34%, var(--ultra-deep) 62%, var(--ink) 100%);
+}
+.page-title h1 { max-width: 820px; margin-bottom: 16px; font-size: clamp(36px, 5.4vw, 68px); letter-spacing: -.01em; }
+.page-title p { max-width: 620px; color: #d6d3ff; font-size: 19px; }
+.page-title__crumbs { display: flex; gap: 10px; margin-bottom: 26px; font-size: 14px; color: #a9a5e8; }
+.page-title__crumbs a { color: var(--sun); }
+.page-title__crumbs a:hover { text-decoration: underline; }
+.page-title__flight {
+  position: absolute; z-index: -1; right: 0; bottom: 18px;
+  width: min(520px, 46%); height: auto; overflow: visible; pointer-events: none;
+}
+.page-title__trail {
+  fill: none; stroke: var(--sun); stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; opacity: .7;
+}
+.page-title__plane {
+  offset-path: path('M10 180 C 140 170, 220 60, 360 70 S 500 40, 505 30');
+  offset-rotate: auto; offset-distance: 100%;
+  animation: page-plane 2.4s cubic-bezier(.3, .1, .2, 1) both .2s;
+}
+@keyframes page-plane { from { offset-distance: 0%; } }
+@media (max-width: 760px) {
+  .page-title { padding: 32px 0 44px; margin-bottom: 36px; }
+  .page-title__flight { width: 70%; opacity: .45; bottom: 6px; }
+}
 .placeholder { color: var(--muted); margin-bottom: 16px; }
 
 /* ===== 404 ===== */
