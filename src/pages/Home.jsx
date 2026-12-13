@@ -5,8 +5,10 @@ import { terminalLines } from '../data/terminal'
 import { reasons } from '../data/reasons'
 import { curriculum } from '../data/curriculum'
 import { otherPrograms } from '../data/programs'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function Home() {
+  usePageTitle()
   return (
     <>
       {/* Первый экран */}

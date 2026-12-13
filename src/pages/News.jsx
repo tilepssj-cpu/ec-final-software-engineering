@@ -3,10 +3,12 @@ import PageTitle from '../components/PageTitle'
 import FilterBar from '../components/FilterBar'
 import NewsCard from '../components/NewsCard'
 import { news } from '../data/news'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 const ALL = 'Все'
 
 function News() {
+  usePageTitle('Новости')
   // useState: выбранная категория новостей
   const [category, setCategory] = useState(ALL)
 

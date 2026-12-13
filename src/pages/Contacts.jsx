@@ -1,8 +1,10 @@
 import PageTitle from '../components/PageTitle'
 import ContactForm from '../components/ContactForm'
 import { contacts } from '../data/contacts'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function Contacts() {
+  usePageTitle('Контакты')
   return (
     <section className="container page">
       <PageTitle title="Контакты" subtitle="Задайте вопрос о поступлении или учёбе — мы ответим на email." />

@@ -1,8 +1,10 @@
 import PageTitle from '../components/PageTitle'
 import TeacherCard from '../components/TeacherCard'
 import { teachers } from '../data/teachers'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function Teachers() {
+  usePageTitle('Преподаватели')
   return (
     <section className="container page">
       <PageTitle

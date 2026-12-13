@@ -2,10 +2,12 @@ import { useState } from 'react'
 import PageTitle from '../components/PageTitle'
 import FilterBar from '../components/FilterBar'
 import { curriculum } from '../data/curriculum'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 const ALL = 'Все'
 
 function Curriculum() {
+  usePageTitle('Учебный план')
   // useState: какую группу предметов показывать
   const [group, setGroup] = useState(ALL)
 

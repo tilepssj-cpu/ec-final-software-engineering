@@ -1,12 +1,15 @@
 import { useParams, Link } from 'react-router-dom'
 import { news } from '../data/news'
 import { formatDate } from '../utils/formatDate'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 // Динамическая страница: id берётся из адреса /news/:id
 function NewsDetail() {
   const { id } = useParams()
   // id из адреса — это строка, а в данных число, поэтому переводим через Number
   const item = news.find((n) => n.id === Number(id))
+  // Хук вызываем до любого return — так требуют правила хуков
+  usePageTitle(item ? item.title : 'Новость не найдена')
 
   // Если такой новости нет — показываем понятное сообщение, а не пустую страницу
   if (!item) {

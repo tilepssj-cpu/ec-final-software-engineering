@@ -1,8 +1,10 @@
 import PageTitle from '../components/PageTitle'
 import { careers } from '../data/careers'
 import { internshipSteps, partners } from '../data/internship'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function Career() {
+  usePageTitle('Карьера')
   return (
     <>
       <section className="container page">

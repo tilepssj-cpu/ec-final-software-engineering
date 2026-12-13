@@ -3,10 +3,12 @@ import PageTitle from '../components/PageTitle'
 import TechCard from '../components/TechCard'
 import FilterBar from '../components/FilterBar'
 import { technologies } from '../data/technologies'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 const ALL = 'Все'
 
 function Technologies() {
+  usePageTitle('Технологии')
   // useState: выбранная группа технологий
   const [group, setGroup] = useState(ALL)
 

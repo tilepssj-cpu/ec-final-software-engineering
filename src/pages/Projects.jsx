@@ -3,10 +3,12 @@ import PageTitle from '../components/PageTitle'
 import FilterBar from '../components/FilterBar'
 import ProjectCard from '../components/ProjectCard'
 import { projects } from '../data/projects'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 const ALL = 'Все'
 
 function Projects() {
+  usePageTitle('Проекты студентов')
   // useState: выбранная категория проектов
   const [category, setCategory] = useState(ALL)
 

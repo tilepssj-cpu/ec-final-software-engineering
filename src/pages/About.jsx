@@ -3,8 +3,10 @@ import PageTitle from '../components/PageTitle'
 import Accordion from '../components/Accordion'
 import { skills } from '../data/skills'
 import { faq } from '../data/faq'
+import { usePageTitle } from '../hooks/usePageTitle'
 
 function About() {
+  usePageTitle('О направлении')
   return (
     <>
       <section className="container page">
