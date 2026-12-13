@@ -84,7 +84,8 @@ function Hero2D() {
       r.front.setAttribute('transform', `translate(${(-cam).toFixed(2)} 0)`)
 
       const p = wrap(s.phase)
-      const lean = 4 * s.amount + 1
+      // Корпус чуть наклонён вперёд, сильнее — в момент «приседания» после касания пяткой
+      const lean = (4 + 1.2 * Math.cos(4 * Math.PI * (p - 0.14))) * s.amount + 1
       r.student.setAttribute('transform', `translate(${s.pelvisX.toFixed(2)} ${pelvisY.toFixed(2)}) scale(${SCALE})`)
       r.shadow.setAttribute('cx', (s.pelvisX + 4).toFixed(2))
       const legs = [['near', near], ['far', far]]
@@ -96,11 +97,12 @@ function Hero2D() {
       const torso = `rotate(${lean.toFixed(2)} 0 0)`
       r.torso.setAttribute('transform', torso)
       r.upper.setAttribute('transform', torso)
-      // Руки: ближняя с книгой машет меньше
-      const nearArm = armAngle(p) * 0.55 * s.amount
-      const farArm = armAngle(wrap(p + 0.5)) * s.amount
-      r.nearArm.setAttribute('transform', `translate(-1 ${BODY.shoulderY}) rotate(${(-nearArm).toFixed(2)})`)
-      r.nearElbow.setAttribute('transform', `translate(0 ${BODY.upperArm}) rotate(${(-(elbowAngle(p) * s.amount + 8)).toFixed(2)})`)
+      // Ближняя рука держит учебник у груди и чуть покачивается в такт шагу,
+      // дальняя свободно машет — противоположно ноге своей стороны
+      const hold = 1.6 * Math.sin(p * Math.PI * 4) * s.amount
+      r.nearArm.setAttribute('transform', `translate(-1 ${BODY.shoulderY}) rotate(${(-14 + hold).toFixed(2)})`)
+      r.nearElbow.setAttribute('transform', `translate(0 23) rotate(${(-122 - hold).toFixed(2)})`)
+      const farArm = armAngle(wrap(p + 0.5)) * 1.25 * s.amount
       r.farArm.setAttribute('transform', `translate(-1 ${BODY.shoulderY}) rotate(${(-farArm).toFixed(2)})`)
       r.farElbow.setAttribute('transform', `translate(0 ${BODY.upperArm}) rotate(${(-(elbowAngle(wrap(p + 0.5)) * s.amount + 6)).toFixed(2)})`)
       // Голова слегка покачивается при шаге, у входа студент поднимает взгляд на колледж
