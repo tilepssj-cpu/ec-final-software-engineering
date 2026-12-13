@@ -139,7 +139,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .hero h1 { font-size: clamp(36px, 6vw, 80px); max-width: 11em; margin-bottom: 20px; }
 .hero__lead { font-size: 19px; color: var(--lilac); max-width: 36em; margin-bottom: 28px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
-.hero .scene { position: relative; z-index: 1; margin-top: -40px; }
+.hero .scene { position: relative; z-index: 1; margin-top: -24px; }
 
 /* Тёмная секция с терминалом */
 .section--ink { background: var(--ink); color: var(--paper); }
@@ -430,7 +430,7 @@ textarea.form__input { resize: vertical; }
 .scene__building path, .scene__building circle { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linejoin: round; }
 .scene__building .scene__flag { fill: var(--coral); stroke: var(--coral); }
 .scene__sign { fill: var(--sun); font: 700 13px var(--font-display); letter-spacing: .04em; }
-.scene__plane { transform: translate(560px, 70px); }
+.scene__plane { transform: translate(560px, 140px); }
 .scene__plane-body { fill: var(--paper); }
 .scene__plane-wing { fill: var(--lilac); }
 .scene__plane-window { fill: var(--ultra); }
@@ -446,3 +446,41 @@ textarea.form__input { resize: vertical; }
 .scene__book-spine { stroke: var(--ink); stroke-width: 3; }
 .scene__head { fill: #f1c7a1; }
 .scene__hair { fill: var(--ink); }
+
+/* ===== Анимация сцены (при загрузке страницы) ===== */
+/* Студент идёт по дороге к колледжу и останавливается у входа */
+.scene__student { animation: walk-to-college 7s cubic-bezier(.3, .1, .4, 1) both; }
+@keyframes walk-to-college {
+  from { transform: translate(80px, 336px); }
+  to   { transform: translate(720px, 336px); }
+}
+/* Лёгкое покачивание при ходьбе */
+.scene__walker { animation: bob .45s ease-in-out 14 alternate; }
+@keyframes bob { to { transform: translateY(-3px); } }
+/* Ноги шагают: поворачиваются вокруг бедра */
+.scene__leg { transform-box: fill-box; transform-origin: top center; }
+.scene__leg--front { animation: step .45s ease-in-out 14 alternate; }
+.scene__leg--back { animation: step .45s ease-in-out 14 alternate-reverse; }
+@keyframes step {
+  from { transform: rotate(-18deg); }
+  to   { transform: rotate(18deg); }
+}
+
+/* Самолёт с баннером пролетает над сценой по кругу */
+.scene__plane { animation: fly 18s linear infinite; }
+@keyframes fly {
+  0%   { transform: translate(-120px, 150px); }
+  50%  { transform: translate(700px, 128px); }
+  100% { transform: translate(1560px, 150px); }
+}
+
+/* Здание «чертится» линиями, как на чертеже */
+.scene__building path, .scene__building circle { animation: draw 2.4s ease-out both; }
+@keyframes draw {
+  from { stroke-dasharray: 900; stroke-dashoffset: 900; }
+  to   { stroke-dasharray: 900; stroke-dashoffset: 0; }
+}
+.scene__building .scene__flag { animation: flag-in .6s 2.2s ease-out both; }
+@keyframes flag-in { from { opacity: 0; transform: scaleX(0); } }
+.scene__sign { animation: fade-in .8s 2s ease-out both; }
+@keyframes fade-in { from { opacity: 0; } }
