@@ -44,6 +44,12 @@
 
 React 19, Vite, React Router, CSS (свои переменные цветов и шрифтов), шрифты Unbounded, Golos Text и JetBrains Mono (Google Fonts), GitHub Actions + GitHub Pages для деплоя.
 
+## 3D-сцена на главной и чужие ресурсы
+
+- Сцена собрана на three.js и React Three Fiber: небо с солнцем (`Sky` из примеров three.js), современное здание колледжа со стеклянными фасадами и самолёт с баннером сделаны в коде.
+- Студент — модель человека со скелетом из примеров three.js (персонаж Mixamo, файл `Michelle.glb`), движения ходьбы и стойки взяты из `Xbot.glb` и перенесены на модель в `src/components/hero3d/retarget.js`. Файлы лежат в `public/models/`.
+- Деревья строит библиотека [ez-tree](https://github.com/dgreenheck/ez-tree) (лицензия MIT).
+
 ## Как запустить
 
 ```bash
