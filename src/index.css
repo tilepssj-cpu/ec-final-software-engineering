@@ -364,3 +364,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .project-card__tech { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .project-card__link { margin-top: auto; font-weight: 600; }
 .projects-count { color: var(--muted); margin: -16px 0 24px; font-size: 15px; }
+
+/* ===== Форма ===== */
+.form { display: grid; gap: 18px; }
+.form__field { display: grid; gap: 6px; }
+.form__label { font-weight: 600; font-size: 15px; }
+.form__input {
+  width: 100%; min-height: 48px; padding: 12px 14px; border-radius: var(--radius-s);
+  border: 2px solid var(--lilac); background: #fff; color: var(--ink); font: 16px var(--font-body);
+}
+.form__input:focus { outline: none; border-color: var(--ultra); }
+textarea.form__input { resize: vertical; }
+.form__input--error { border-color: var(--coral); }
+.form__error { color: #c7362a; font-size: 14px; font-weight: 500; }
+.form .btn { justify-self: start; }
+.form-success { background: var(--lilac); border-radius: var(--radius-l); padding: 32px; }
+.form-success h3 { font-size: 24px; margin-bottom: 8px; }
+.form-success p { margin-bottom: 20px; }
