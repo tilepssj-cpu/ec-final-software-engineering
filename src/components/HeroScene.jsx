@@ -22,7 +22,7 @@ function HeroScene() {
       <g className="scene__plane">
         <line x1="0" y1="0" x2="-40" y2="6" className="scene__rope" />
         <rect x="-300" y="-12" width="260" height="36" rx="4" className="scene__banner" />
-        <text x="-170" y="12" textAnchor="middle" className="scene__banner-text">ИНЖЕНЕРНЫЙ КОЛЛЕДЖ</text>
+        <text x="-170" y="12" textAnchor="middle" className="scene__banner-text">ENGINEERING COLLEGE</text>
         <path d="M0 0 h70 q16 0 16 8 q0 8 -16 8 h-70 z" className="scene__plane-body" />
         <path d="M30 9 l-16 22 h14 l20 -22 z" className="scene__plane-wing" />
         <path d="M4 2 l-8 -16 h10 l10 14 z" className="scene__plane-wing" />
@@ -44,7 +44,7 @@ function HeroScene() {
         <path d="M980 70 h44 v24 h-44" className="scene__flag" />
         <circle cx="980" cy="168" r="18" />
       </g>
-      <text x="980" y="216" textAnchor="middle" className="scene__sign">ИНЖЕНЕРНЫЙ КОЛЛЕДЖ</text>
+      <text x="980" y="216" textAnchor="middle" className="scene__sign">ENGINEERING COLLEGE</text>
 
       {/* Студент с учебником */}
       <g className="scene__student">
