@@ -12,6 +12,10 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container">
+        <div className="footer__motto">
+          <p>Построй своё будущее сам</p>
+          <Link to="/contacts" className="btn btn--sun">Поступить</Link>
+        </div>
         <div className="footer__grid">
           <div className="footer__about">
             <p className="footer__title">Программная инженерия</p>
