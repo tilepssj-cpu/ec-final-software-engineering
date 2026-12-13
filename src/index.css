@@ -363,3 +363,4 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .project-card__text { color: var(--muted); margin-bottom: 16px; }
 .project-card__tech { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .project-card__link { margin-top: auto; font-weight: 600; }
+.projects-count { color: var(--muted); margin: -16px 0 24px; font-size: 15px; }
