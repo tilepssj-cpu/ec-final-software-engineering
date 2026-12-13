@@ -392,3 +392,20 @@ textarea.form__input { resize: vertical; }
 .contacts__form h2 { font-size: 26px; margin-bottom: 20px; }
 @media (max-width: 900px) { .contacts { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .contacts__form { padding: 22px 18px; } }
+
+/* ===== Тест ===== */
+.quiz { max-width: 720px; background: #fff; border: 1px solid var(--lilac); border-radius: var(--radius-l); padding: 36px; }
+.quiz__progress { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+.quiz__bar { height: 8px; border-radius: 99px; background: var(--lilac); overflow: hidden; margin-bottom: 28px; }
+.quiz__bar span { display: block; height: 100%; background: var(--ultra); transition: width .3s; }
+.quiz__question { font-size: clamp(22px, 3vw, 30px); margin-bottom: 24px; }
+.quiz__text { margin-bottom: 24px; color: var(--muted); font-size: 18px; }
+.quiz__answers { display: grid; gap: 12px; }
+.quiz__answer {
+  min-height: 56px; padding: 14px 20px; text-align: left; border-radius: 14px;
+  border: 2px solid var(--lilac); background: var(--paper); color: var(--ink); font: 500 17px var(--font-body); cursor: pointer;
+}
+.quiz__answer:hover { border-color: var(--ultra); }
+.quiz--result { background: var(--sun); border-color: var(--sun); }
+.quiz--result .quiz__progress, .quiz--result .quiz__text { color: var(--ink); }
+@media (max-width: 520px) { .quiz { padding: 24px 18px; } }
