@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import About from './pages/About'
 import Curriculum from './pages/Curriculum'
@@ -16,6 +17,7 @@ import NotFound from './pages/NotFound'
 function App() {
   return (
     <div className="app">
+      <ScrollToTop />
       <Header />
       <main className="main">
         <Routes>
