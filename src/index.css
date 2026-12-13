@@ -311,3 +311,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-o
 .news-card__title a { color: var(--ink); }
 .news-card__title a:hover { color: var(--ultra); text-decoration: underline; text-underline-offset: 4px; }
 .news-card__summary { color: var(--muted); }
+
+/* Страница одной новости */
+.article { max-width: 760px; }
+.article__back { display: inline-block; margin-bottom: 28px; font-weight: 600; }
+.article__title { font-size: clamp(28px, 4vw, 44px); margin-bottom: 20px; }
+.article__lead { font-size: 20px; color: var(--ultra); margin-bottom: 24px; }
+.article__text { margin-bottom: 16px; }
