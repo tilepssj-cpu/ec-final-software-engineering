@@ -40,8 +40,9 @@ function Quiz({ questions, results }) {
       <div className="quiz__bar"><span style={{ width: `${progress}%` }} /></div>
       <h2 className="quiz__question">{current.question}</h2>
       <div className="quiz__answers">
-        {current.answers.map((a) => (
+        {current.answers.map((a, i) => (
           <button key={a.text} className="quiz__answer" onClick={() => answer(a.points)}>
+            <span className="quiz__letter" aria-hidden="true">{'АБВГ'[i]}</span>
             {a.text}
           </button>
         ))}
