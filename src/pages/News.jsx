@@ -24,8 +24,8 @@ function News() {
       <PageTitle title="Новости и события" subtitle="Что происходит на направлении: учёба, события и поступление." />
       <FilterBar options={categories} active={category} onChange={setCategory} />
       <div className="news-list">
-        {visible.map((item) => (
-          <NewsCard key={item.id} {...item} />
+        {visible.map((item, index) => (
+          <NewsCard key={item.id} {...item} featured={index === 0} />
         ))}
       </div>
     </section>
