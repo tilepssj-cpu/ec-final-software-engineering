@@ -19,8 +19,10 @@ function App() {
   return (
     <div className="app">
       <ScrollToTop />
+      {/* Ссылка для тех, кто пользуется клавиатурой: сразу к содержимому, мимо меню */}
+      <a href="#main" className="skip-link">Перейти к содержимому</a>
       <Header />
-      <main className="main">
+      <main className="main" id="main" tabIndex="-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

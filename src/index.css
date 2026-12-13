@@ -409,3 +409,8 @@ textarea.form__input { resize: vertical; }
 .quiz--result { background: var(--sun); border-color: var(--sun); }
 .quiz--result .quiz__progress, .quiz--result .quiz__text { color: var(--ink); }
 @media (max-width: 520px) { .quiz { padding: 24px 18px; } }
+
+/* Ссылка «Перейти к содержимому»: видна только при фокусе с клавиатуры */
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; border-radius: var(--radius-s); background: var(--sun); color: var(--ink); font-weight: 600; }
+.skip-link:focus { top: 12px; }
+.main:focus { outline: none; }
