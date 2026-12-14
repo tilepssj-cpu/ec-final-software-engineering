@@ -1,6 +1,10 @@
-// Фотографии для главной страницы.
-// Файлы лежат в src/assets/photos/. Если фото нет (null), блок показывается
+// Фотографии для главной страницы — снимки с Дня студента в колледже.
+// Файлы лежат в src/assets/photos/. Если поставить null, блок покажется
 // в чёрно-белом варианте только со шрифтом.
-// TODO: заменить на реальные данные — фотографии колледжа и студентов.
-export const heroPhoto = null
-export const coursePhotos = { 1: null, 2: null, 3: null }
+import hero from '../assets/photos/hero.jpg'
+import course1 from '../assets/photos/course-1.jpg'
+import course2 from '../assets/photos/course-2.jpg'
+import course3 from '../assets/photos/course-3.jpg'
+
+export const heroPhoto = hero
+export const coursePhotos = { 1: course1, 2: course2, 3: course3 }
