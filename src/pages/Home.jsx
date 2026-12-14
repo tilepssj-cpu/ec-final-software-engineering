@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import Terminal from '../components/Terminal'
-import Hero2D from '../components/hero2d/Hero2D'
+import HeroPoster from '../components/HeroPoster'
+import CourseTiles from '../components/CourseTiles'
+import { heroPhoto, coursePhotos } from '../data/heroMedia'
 import Roadmap from '../components/Roadmap'
 import { terminalLines } from '../data/terminal'
 import { reasons } from '../data/reasons'
@@ -12,23 +14,17 @@ function Home() {
   usePageTitle()
   return (
     <>
-      {/* Первый экран: анимированная сцена и текст поверх неё */}
-      <section className="hero3d">
-        <div className="hero3d__stage">
-          <Hero2D />
-        </div>
-        <div className="hero3d__shade" aria-hidden="true" />
-        <div className="container hero3d__content">
-          <p className="hero__kicker">Направление «Программная инженерия»</p>
-          <h1>Построй своё будущее сам</h1>
-          <p className="hero__lead">
-            Инженеры не ждут готового — они проектируют и строят. Здесь вы научитесь создавать сайты,
-            приложения и сервисы, которыми пользуются люди.
-          </p>
-          <div className="hero__actions">
-            <Link to="/contacts" className="btn btn--sun">Поступить</Link>
-            <Link to="/quiz" className="btn btn--ghost">Пройти тест</Link>
+      {/* Первый экран: большое фото и огромный заголовок */}
+      <HeroPoster photo={heroPhoto} alt="Студенты Инженерного колледжа" />
+
+      {/* Витрина курсов */}
+      <section className="section section--tiles">
+        <div className="container">
+          <div className="tiles__head">
+            <h2 className="display-title">Три курса. Три шага к профессии</h2>
+            <Link to="/curriculum" className="pill pill--dark">Учебный план</Link>
           </div>
+          <CourseTiles years={curriculum} photos={coursePhotos} />
         </div>
       </section>
 
@@ -36,11 +32,11 @@ function Home() {
       <section className="section section--ink">
         <div className="container split">
           <div>
-            <h2 className="section__title">Три курса — три шага к профессии</h2>
+            <h2 className="display-title">Код пишут здесь</h2>
             <p className="section__lead">
               Первый год закладывает базу, второй учит программировать, третий готовит к работе в IT-компании.
             </p>
-            <Link to="/curriculum" className="btn btn--sun">Учебный план</Link>
+            <Link to="/technologies" className="pill pill--light">Технологии</Link>
           </div>
           <Terminal lines={terminalLines} />
         </div>
