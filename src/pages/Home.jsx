@@ -15,7 +15,7 @@ function Home() {
   return (
     <>
       {/* Первый экран: большое фото и огромный заголовок */}
-      <HeroPoster photo={heroPhoto} alt="Студенты Инженерного колледжа" />
+      <HeroPoster photo={heroPhoto} alt="Студенты Инженерного колледжа на Дне студента" />
 
       {/* Витрина курсов */}
       <section className="section section--tiles">

@@ -512,6 +512,22 @@ textarea.form__input { resize: vertical; }
 .pill--outline:hover { background: #fff; color: #000; }
 .pill--dark { background: #000; color: #fff; }
 .pill--dark:hover { background: #3a3a3a; }
+.pill--outline-dark { border-color: #c7c7c7; color: #000; }
+.pill--outline-dark:hover { border-color: #000; }
+@media (max-width: 1100px) { .pill.header__cta { display: none; } }
+
+/* Первый экран с фото: снимок на всю ширину, под ним заголовок по центру */
+.poster-photo { background: #fff; }
+.poster-photo__media { height: clamp(320px, 64svh, 760px); overflow: hidden; background: #000; }
+.poster-photo__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.poster-photo__text { text-align: center; padding-top: clamp(32px, 5vw, 56px); padding-bottom: clamp(48px, 7vw, 88px); }
+.poster-photo__kicker { font-weight: 600; margin-bottom: 12px; }
+.poster-photo__title {
+  font: 700 clamp(52px, 9vw, 150px)/.92 var(--font-poster); text-transform: uppercase; letter-spacing: -.01em;
+  color: #000; margin: 0 auto 20px; max-width: 14ch;
+}
+.poster-photo__lead { max-width: 520px; margin: 0 auto 28px; font-size: 18px; color: #3a3a3a; }
+.poster-photo__actions { justify-content: center; }
 
 .display-title {
   font: 700 clamp(40px, 6vw, 84px)/.92 var(--font-poster); text-transform: uppercase; letter-spacing: -.005em;
@@ -545,7 +561,7 @@ textarea.form__input { resize: vertical; }
 .poster--type .poster__title span:nth-child(2) { color: transparent; -webkit-text-stroke: 2px #fff; }
 
 /* Витрина курсов */
-.section--tiles { background: #fff; }
+.section--tiles { background: #fff; color: #000; }
 .tiles__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 32px; }
 .tiles__head .display-title { max-width: 14ch; }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
