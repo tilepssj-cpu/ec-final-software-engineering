@@ -41,7 +41,7 @@ function Header() {
           ))}
         </nav>
 
-        <Link to="/contacts" className="btn btn--sun header__cta">Поступить</Link>
+        <Link to="/contacts" className="pill pill--dark header__cta">Поступить</Link>
 
         <button
           className="header__burger"
